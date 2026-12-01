@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Echo: Sonar Run</title>
+<meta name="description" content="Pulse Echo is a sonar submarine arcade game: hold Space to charge a ping, release to reveal the mines, and mind the shark.">
+<link rel="icon" href="data:,">
+<style>
+/* Hallmark · v2.0.0 · theme: custom (sonar) · genre: playful · job: play · signature: the expanding sonar ring
+   waive: rule 77 (sections) — this page is a full-screen playable game, not a landing page; the canvas is the whole page by design. */
+:root {
+  --abyss-top: #07182a;
+  --abyss-bottom: #02070d;
+  --mid-water: #0a2436;
+  --sonar: #3df5e3;
+  --sonar-deep: #17b8c9;
+  --danger: #ff5252;
+  --amber: #ffc247;
+  --foam: #d8f7f1;
+  --ink: #02070d;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow-x: clip;
+  background: var(--ink);
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  background: var(--abyss-bottom);
+}
+#game:focus-visible {
+  outline: 3px solid var(--sonar);
+  outline-offset: -3px;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  #game { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Pulse Echo, a sonar submarine arcade game: hold Space to charge the sonar, release to ping, dodge mines and the shark"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
